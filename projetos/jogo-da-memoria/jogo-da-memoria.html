@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Memória dos Animais</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            max-width: 500px;
+            margin: 30px auto;
+        }
+
+        .card {
+            width: 100px;
+            height: 100px;
+            background-color: #3b82f6;
+            border: 2px solid #1d4ed8;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 3rem;
+            transition: transform 0.3s;
+        }
+
+        /* Estado da carta virada para baixo (escondida) */
+        .card.virada {
+            background-color: #e0e0e0;
+            border-color: #ccc;
+        }
+
+        /* O emoji começa invisível e aparece quando a carta está 'virada' */
+        .card span {
+            display: none;
+        }
+
+        .card.virada span {
+            display: block;
+        }
+
+        #mensagem {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #16a34a;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Jogo da Memória</h1>
+    <p>Encontre os pares dos animais misteriosos!</p>
+
+    <div class="container" id="tabuleiro">
+        <!-- As cartas serão geradas automaticamente pelo JavaScript! -->
+    </div>
+
+    <div id="mensagem"></div>
+
+    <script>
+        // Lista de animais (6 pares = 12 cartas)
+        const animais = ['🐴', '🐶', '🐅', '🦌', '🐪', '🦥'];
+        
+        // Duplicamos a lista para formar os pares e misturamos (sortear)
+        let cartas = [...animais, ...animais].sort(() => Math.random() - 0.5);
+
+        const tabuleiro = document.getElementById('tabuleiro');
+        let primeiraCarta = null;
+        let segundaCarta = null;
+        let travado = false; // Evita que o jogador clique em mais cartas enquanto o script confere
+        let paresEncontrados = 0;
+
+        // 1. Cria as cartas no HTML de forma automática
+        cartas.forEach(animal => {
+            const card = document.createElement('div');
+            card.classList.add('card');
+            card.innerHTML = `<span>${animal}</span>`;
+            
+            // Adiciona o evento de clique em cada carta
+            card.addEventListener('click', () => virarCarta(card, animal));
+            tabuleiro.appendChild(card);
+        });
+
+        // 2. Lógica de clique na carta
+        function virarCarta(card, animal) {
+            // Se o tabuleiro estiver travado, ou se a carta já estiver virada, não faz nada
+            if (travado || card.classList.contains('virada')) return;
+
+            // Vira a carta atual
+            card.classList.add('virada');
+
+            if (!primeiraCarta) {
+                // Se for a primeira carta escolhida da jogada
+                primeiraCarta = { card, animal };
+            } else {
+                // Se for a segunda carta escolhida
+                segundaCarta = { card, animal };
+                conferirPar();
+            }
+        }
+
+        // 3. Compara se as duas cartas são iguais
+        function conferirPar() {
+            if (primeiraCarta.animal === segundaCarta.animal) {
+                // Acertou! Zera as escolhas para a próxima rodada
+                paresEncontrados++;
+                primeiraCarta = null;
+                segundaCarta = null;
+
+                // Verifica se o jogo acabou
+                if (paresEncontrados === animais.length) {
+                    document.getElementById('mensagem').innerText = '🎉 Parabéns! Você encontrou todos os pares!';
+                }
+            } else {
+                // Errou! Trava a tela e desvira as cartas depois de 1 segundo
+                travado = true;
+                setTimeout(() => {
+                    primeiraCarta.card.classList.remove('virada');
+                    segundaCarta.card.classList.remove('virada');
+                    primeiraCarta = null;
+                    segundaCarta = null;
+                    travado = false;
+                }, 1000); // 1000 milissegundos = 1 segundo
+            }
+        }
+    </script>
+
+</body>
+</html>

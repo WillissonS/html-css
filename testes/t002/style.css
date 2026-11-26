@@ -1,0 +1,41 @@
+@charset "'UTF-08';"
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Asap:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+h1 {
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    font-size: 52px;
+    line-height: 72.8px;
+    letter-spacing: 0px;
+    color: #3a3a3a;
+
+}
+
+h2 {
+    text-align: center;
+    background-color: #F0F3F6;
+    font-family: 'Asap', sans-serif;
+    font-size: 13px;
+    line-height: 25.1px;
+    letter-spacing: 0px;
+    color: #08117F;
+}
+
+p {
+    text-align: justify;
+    font-family: 'Asap', sans-serif;
+    font-size: 18px;
+    line-height: 33.4px;
+    letter-spacing: 0px;
+    color: #261C3F;
+
+}
+
+.video-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 50px;
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mídias em HTML5</title>
+</head>
+<body>
+    <h1>Imagens dinâmicas</h1>
+    <p>Tente abrir esse site em vários dispositivos diferentes ou simplesmente aumente e diminua o tamanho do navegador</p>
+    <picture>
+        <!-- Para telas grandes-->
+        <source media="(min-width: 1000px)" srcset="imagens/foto-g.png" type="image/png">
+
+        <!-- Para telas médias-->
+        <source media="(min-width: 700px)" srcset="imagens/foto-m.png" type="image/png">
+
+        <!-- Para telas pequenas (Mobile-First)-->
+        <img src="imagens/foto-p.png" alt="imagem 300x300px">
+    </picture>
+
+    <h1>Reproduzindo Áudio</h1>
+    <p>Vamos aprender a reproduzir áudios em HTML5</p>
+    <audio preload="metadata" autoplay controls loop>
+        <source src="midia/MerryGo.mp3" type="audio/mpeg">
+        <p>Infelizmente o seu navegador não consegue reproduzir áudio.</p>
+        <a href="midia/MerryGo.mp3">Clique aqui para baixar o arquivo MP3</a>
+    </audio>
+</body>
+</html>
